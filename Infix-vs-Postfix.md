@@ -16,7 +16,7 @@ while(next != EOL)
 {
 switch(content(Next))
 {
-case: ALPHABET: Output content(Next) to Queue; break;
+case: DIGIT: Output content(Next) to Queue; break;
 case: "(": PUSH content(Next) into Stack; break;
 case: ")": POP the content in Stack to Queue until "(" is reached, POP it but not to Queue; break;
 case: "operator": while(PRE(TOP) >= PRE(Next))
@@ -28,4 +28,20 @@ case: "others": error;
 }//switch
 }//while
 POP all in stack to Queue;
+```
+## Algorithm for Evaluating Postfix
+```C++
+//define a stack in float
+//read from queue
+if(content(Next) is DIGIT)
+{
+PUSH it into Stack;
+}//if
+if(content(Next) is OPERATOR)
+{
+POP (from stack) to var V2;
+POP (from Stack) to var V1;
+perform V1 OPERATOR V2, and result to V;
+PUSH V to Stack;
+}//if
 ```
